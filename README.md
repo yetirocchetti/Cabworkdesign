@@ -1,9 +1,10 @@
 # Cabworkdesign
 
-[cabworkdesign.com](https://cabworkdesign.com) shows a contractor the website [Kick & Crown](https://kickandcrown.app) could make for them. **Hollis & Pine Kitchen Remodeling** is made up; the navy strip on top and the navy block at the end are Kick & Crown talking to the contractor.
+[cabworkdesign.com](https://cabworkdesign.com) shows a contractor the website [Kick & Crown](https://kickandcrown.app) could make for them. **Hollis & Pine**, kitchen and bath design and remodeling, is made up; the navy strip on top and the navy block at the end are Kick & Crown talking to the contractor.
 
-- `index.html`, `site.css`, `site.js`: the contractor's site. The photos are the store's (`store/photos/`); `design.webp` is a picture out of the designer. Its form sends nothing.
-- It opens the designer with `edition: 'contractor'`: no prices, no cabinet list, and "Send my design" in place of "Add to cart". The live designer must know that edition first (NuKitchen, branch `claude/contractor-embed`).
+- `index.html`, `site.css`, `site.js`: the contractor's site. Kitchens and bathrooms get equal room on it. They design the jobs themselves; a homeowner may also start one in the 3D designer, as an extra. Its form sends nothing, and the reviews are marked as examples.
+- `photos/`: cut from the owner's cabinet photos. Three kinds are ours: `*-drawn` are pictures out of the designer, drawn to match the finished photo from the same spot (the two sliders); `step-measure`, `step-design` and `step-price` are Blender still lifes; `share.jpg` is what a shared link shows. The five steps follow one job, the kitchen at 12 Elm Street.
+- It opens the designer with `edition: 'contractor'`: no prices, no cabinet list, and "Send my design" in place of "Add to cart". A button with `data-room="bathroom"` starts it on a bathroom once the live designer knows that (NuKitchen, branch `claude/embed-bathroom`); until then it starts on a kitchen, with Bathroom one tab away.
 - `store/`: **Hollis & Pine Cabinet Supply**, the made-up cabinet shop. `gate.js` still sends a visitor without the old password's cookie from there to the front page. The version with the shop as the front page is saved: branch `store-front-page`, tag `cabinet-store-2026-12-26`.
 - `landing/`: pictures and the font from the November landing page.
 - `store/index.html`: the storefront (header, hero, four cabinet lines, the "Design Your Kitchen" section, a cart drawer).

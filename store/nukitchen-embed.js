@@ -17,8 +17,10 @@
  *       launcher: { image, label, title },           // optional: a picture + button in the page;
  *                                                    //   the designer opens full screen on click,
  *                                                    //   `title` (the store's name) heads its bar.
+ *                                                    //   `name` follows it ("Kitchen designer").
  *                                                    //   `buttons` (a selector) instead of image and
- *                                                    //   label: the page's own buttons open it
+ *                                                    //   label: the page's own buttons open it, and
+ *                                                    //   one with data-room="bathroom" starts there
  *       edition: 'contractor',                       // optional: a contractor's site, not a store. No
  *       onQuoteRequest(request) { ... },             //   prices, no catalog, no cart: the homeowner's
  *     });                                            //   "Send my design" lands here
@@ -65,6 +67,8 @@
     if (typeof opts.onEvent === 'function') opts.onEvent(type, payload);
   }
 
+  function designerName(opts) { return (opts.launcher && opts.launcher.name) || 'Kitchen designer'; }
+
   function mountLive(host, opts) {
     var appOrigin = new URL(opts.appUrl, location.href).origin;
     var src = new URL(opts.appUrl, location.href);
@@ -72,10 +76,11 @@
     src.searchParams.set('retailer', opts.retailer || '');
     src.searchParams.set('parent', location.origin);
     if (opts.edition) src.searchParams.set('edition', opts.edition);
+    if (opts.room) src.searchParams.set('room', opts.room);
 
     var frame = el('iframe', {
       src: src.toString(),
-      title: 'Kitchen designer',
+      title: designerName(opts),
       allow: 'fullscreen; clipboard-write',
       style: 'width:100%;height:' + (opts.fill ? '100%' : (opts.height || 720) + 'px') + ';border:0;display:block;border-radius:inherit;'
     });
@@ -164,13 +169,14 @@
         x.addEventListener('click', close);
         var title = el('div', { class: 'nk-overlay-title' }, [
           opts.launcher.title ? document.createTextNode(opts.launcher.title + ' · ') : null,
-          el('span', { text: 'Kitchen designer' })
+          el('span', { text: designerName(opts) })
         ]);
-        overlay = el('div', { class: 'nk-overlay', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Kitchen designer' },
+        overlay = el('div', { class: 'nk-overlay', role: 'dialog', 'aria-modal': 'true', 'aria-label': designerName(opts) },
           [el('div', { class: 'nk-overlay-bar' }, [title, x])]);
         document.body.appendChild(overlay);
         live = mountLive(overlay, Object.assign({}, opts, {
           fill: true,
+          room: (opener.getAttribute('data-room') || '').toLowerCase(),
           onAddToCart: closeInto(opts.onAddToCart),
           onQuoteRequest: closeInto(opts.onQuoteRequest)
         }));
