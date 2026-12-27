@@ -15,8 +15,13 @@
  *       onAddToCart(order) { ... },                  // the designer's "Add to cart"
  *       onDesignSaved(design) { ... },               // optional
  *       launcher: { image, label, title },           // optional: a picture + button in the page;
- *     });                                            //   the designer opens full screen on click,
- *                                                    //   `title` (the store's name) heads its bar
+ *                                                    //   the designer opens full screen on click,
+ *                                                    //   `title` (the store's name) heads its bar.
+ *                                                    //   `buttons` (a selector) instead of image and
+ *                                                    //   label: the page's own buttons open it
+ *       edition: 'contractor',                       // optional: a contractor's site, not a store. No
+ *       onQuoteRequest(request) { ... },             //   prices, no catalog, no cart: the homeowner's
+ *     });                                            //   "Send my design" lands here
  *   </script>
  *
  * Message protocol (window.postMessage, JSON objects, origin-checked both ways):
@@ -26,6 +31,8 @@
  *   app  → host     'resize'        { height }                    (optional)
  *   app  → host     'design:saved'  { designId, name, shareUrl }
  *   app  → host     'cart:add'      { designId, lines: [{ sku, qty, name, unitPrice }] }
+ *   app  → host     'quote:requested' { designId, name, items: [{ code, name, qty }], picture }
+ *                                   edition 'contractor' only; picture: a JPEG data URL, or null
  *
  * STATUS: the live app does not speak this protocol yet and cannot be framed
  * (it sends X-Frame-Options: SAMEORIGIN). Until it can, mount() without an
@@ -53,6 +60,7 @@
   // placeholder both call it, so the host's handlers are exercised identically.
   function dispatch(opts, type, payload) {
     if (type === 'cart:add' && typeof opts.onAddToCart === 'function') opts.onAddToCart(payload);
+    if (type === 'quote:requested' && typeof opts.onQuoteRequest === 'function') opts.onQuoteRequest(payload);
     if (type === 'design:saved' && typeof opts.onDesignSaved === 'function') opts.onDesignSaved(payload);
     if (typeof opts.onEvent === 'function') opts.onEvent(type, payload);
   }
@@ -63,6 +71,7 @@
     src.searchParams.set('embed', '1');
     src.searchParams.set('retailer', opts.retailer || '');
     src.searchParams.set('parent', location.origin);
+    if (opts.edition) src.searchParams.set('edition', opts.edition);
 
     var frame = el('iframe', {
       src: src.toString(),
@@ -120,24 +129,33 @@
   // A picture and a button in the page; the designer loads only on the first
   // click (the store's page pays nothing for it until then) and opens full
   // screen over the page, as the app is everywhere else. Closing keeps it, so
-  // the design is there on the next open. Add to cart closes it: the store's
-  // cart is what the shopper wants to see next.
+  // the design is there on the next open. Add to cart (or a contractor's Send my
+  // design) closes it: the page's cart or form is what the shopper wants to see next.
   function mountLauncher(host, opts) {
     injectCss();
-    var label = opts.launcher.label || 'Design your kitchen in 3D';
-    var launch = el('button', { type: 'button', class: 'nk-launch' }, [
-      opts.launcher.image ? el('img', { src: opts.launcher.image, alt: '', loading: 'lazy' }) : null,
-      el('span', { class: 'nk-launch-label', text: label })
-    ]);
-    host.appendChild(launch);
+    var launches;
+    if (opts.launcher.buttons) {
+      launches = [].slice.call(document.querySelectorAll(opts.launcher.buttons));
+    } else {
+      launches = [el('button', { type: 'button', class: 'nk-launch' }, [
+        opts.launcher.image ? el('img', { src: opts.launcher.image, alt: '', loading: 'lazy' }) : null,
+        el('span', { class: 'nk-launch-label', text: opts.launcher.label || 'Design your kitchen in 3D' })
+      ])];
+      host.appendChild(launches[0]);
+    }
 
-    var overlay = null, live = null;
+    var overlay = null, live = null, opener = null;
+    // Hide the designer, then hand the result to the page's own callback.
+    function closeInto(callback) {
+      return function (payload) { close(); if (typeof callback === 'function') callback(payload); };
+    }
     function close() {
       overlay.hidden = true;
       document.documentElement.classList.remove('nk-open');
-      launch.focus();
+      if (opener) opener.focus({ preventScroll: true });
     }
-    function open() {
+    function open(e) {
+      opener = (e && e.currentTarget) || document.activeElement;
       if (!overlay) {
         // The bar says whose designer this is and how to get back to the store; a lone ✕
         // over a black band read as empty space (owner, 2026-10-27).
@@ -153,17 +171,15 @@
         document.body.appendChild(overlay);
         live = mountLive(overlay, Object.assign({}, opts, {
           fill: true,
-          onAddToCart: function (order) {
-            close();
-            if (typeof opts.onAddToCart === 'function') opts.onAddToCart(order);
-          }
+          onAddToCart: closeInto(opts.onAddToCart),
+          onQuoteRequest: closeInto(opts.onQuoteRequest)
         }));
       }
       overlay.hidden = false;
       document.documentElement.classList.add('nk-open');
       live.frame.focus();
     }
-    launch.addEventListener('click', open);
+    launches.forEach(function (b) { b.addEventListener('click', open); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay && !overlay.hidden) close(); });
     return { open: open, close: close, get frame() { return live && live.frame; } };
   }

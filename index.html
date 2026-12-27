@@ -3,29 +3,137 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <!-- cabworkdesign.com is closed behind a password (owner, 2026-11-27; Cabwork is now Kick & Crown, at
-       kickandcrown.app). This page is the gate (gate.js); behind it is store/. The landing page it
-       replaced is in this repo's history (main at a17ebf2). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
-  <meta name="robots" content="noindex, nofollow">
+  <!-- A SAMPLE, made to show contractors the website Kick & Crown would build for them (owner, 2026-12-26).
+       Hollis & Pine is made up. The navy strip on top and the navy block at the end are Kick & Crown
+       talking to the contractor; everything between is the contractor's own site.
+       GitHub Pages sends no security headers, so the page declares its own: this site's files only,
+       one frame (the designer), and nothing typed here can be sent anywhere. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src https://nukitchen-3d.vercel.app; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Private</title>
-  <meta name="theme-color" content="#161618">
-  <style>
-    html { background: #161618; color: #e9e6df; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 16px/1.4 system-ui, sans-serif; }
-    form { display: grid; gap: 10px; width: min(280px, 80vw); }
-    input, button { font: inherit; padding: 10px 12px; border-radius: 6px; border: 1px solid #45433f; background: #1e1e21; color: inherit; }
-    button { background: #d93c3c; border-color: #d93c3c; color: #fff; font-weight: 600; cursor: pointer; }
-    p { margin: 0; font-size: 14px; color: #ff8a8a; }
-  </style>
-  <script src="gate.js" data-form></script>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#14213d">
+  <title>Hollis &amp; Pine Kitchen Remodeling</title>
+  <meta name="description" content="A sample contractor website by Kick &amp; Crown, with a 3D kitchen designer built in.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cabworkdesign.com/">
+  <meta property="og:title" content="Hollis &amp; Pine Kitchen Remodeling">
+  <meta property="og:description" content="A sample contractor website by Kick &amp; Crown, with a 3D kitchen designer built in.">
+  <meta property="og:image" content="https://cabworkdesign.com/store/photos/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="landing/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
-  <form id="gate">
-    <input id="gate-pw" type="password" aria-label="Password" placeholder="Password" autocomplete="current-password" autofocus>
-    <button type="submit">Unlock</button>
-    <p id="gate-err" hidden>Wrong password</p>
-  </form>
+  <aside class="kc-bar" aria-label="Kick &amp; Crown">
+    <div class="wrap">
+      <img src="crown.webp" width="96" height="78" alt="">
+      <p><b>A sample by Kick &amp; Crown.</b> We can make you one.</p>
+      <a href="#yours">Get one like it</a>
+    </div>
+  </aside>
+
+  <div class="site">
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="#home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="28" height="24" rx="3" fill="#2f5d4e"/><rect x="6" y="8" width="9" height="16" rx="1" fill="none" stroke="#e0b45f" stroke-width="2"/><rect x="17" y="8" width="9" height="16" rx="1" fill="none" stroke="#e0b45f" stroke-width="2"/></svg>
+        <span>Hollis &amp; Pine <small>Kitchen remodeling</small></span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#work">What we do</a>
+        <a href="#design">Design yours</a>
+        <a href="#how">How a job goes</a>
+      </nav>
+      <a class="tel" href="tel:5550142290">(555) 014-2290</a>
+      <a class="btn" href="#price">Get a price</a>
+    </div>
+  </header>
+
+  <main id="home">
+    <div class="hero wrap">
+      <h1>We build kitchens.</h1>
+      <p>Kitchen remodeling in Fairview and the towns around it. The same crew from the first day to the last.</p>
+      <button class="btn" type="button" data-design>Design yours in 3D</button>
+      <img src="store/photos/install.webp" width="1200" height="900" alt="Two of our crew fitting cabinets in a bare kitchen" fetchpriority="high">
+    </div>
+
+    <section id="work" class="wrap">
+      <h2>Kitchens, mostly.</h2>
+      <ul class="work">
+        <li><img src="store/photos/hero.webp" width="1600" height="1200" alt="" loading="lazy"><h3>Kitchen remodels</h3><p>Walls, wiring, floors and cabinets, down to the studs and back.</p></li>
+        <li><img src="store/photos/line-lg.webp" width="900" height="675" alt="" loading="lazy"><h3>New cabinets</h3><p>Keep the layout. New boxes, doors and hardware.</p></li>
+        <li><img src="store/photos/room-bath.webp" width="900" height="1050" alt="" loading="lazy"><h3>Bathrooms</h3><p>Vanities, tile, showers and plumbing.</p></li>
+        <li><img src="store/photos/room-pantry.webp" width="900" height="1050" alt="" loading="lazy"><h3>Pantries</h3><p>Shelving built to fit the wall you have.</p></li>
+        <li><img src="store/photos/g1.webp" width="1000" height="750" alt="" loading="lazy"><h3>Counters and backsplash</h3><p>Stone, butcher block and tile.</p></li>
+      </ul>
+    </section>
+
+    <section id="design">
+      <h2>See it before we build it.</h2>
+      <p>Lay out your new kitchen in 3D, right here. It’s free. When you like it, send it to us.</p>
+      <button class="shot" type="button" data-design aria-label="Design your kitchen in 3D">
+        <img src="design.webp" width="1600" height="1200" alt="A 3D design of a white kitchen with a wood island" loading="lazy">
+        <span class="btn btn-light">Design yours in 3D</span>
+      </button>
+    </section>
+
+    <section id="how" class="wrap">
+      <h2>How a job goes</h2>
+      <ol class="steps">
+        <li><h3>Tell us what you want</h3><p>Call, write, or send us your 3D design.</p></li>
+        <li><h3>We measure</h3><p>We come to the house, check every wall and talk it through with you.</p></li>
+        <li><h3>One price, in writing</h3><p>Cabinets, counters, labor and cleanup on one page. That’s what you pay.</p></li>
+        <li><h3>We build it</h3><p>We sweep up every night, and our work is covered for five years.</p></li>
+      </ol>
+    </section>
+
+    <section id="price">
+      <div class="ask">
+        <h2>Get a price</h2>
+        <form id="ask-form">
+          <label>Name<input name="name" autocomplete="name" required maxlength="80"></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" required maxlength="30"></label>
+          <label>ZIP code<input name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="10"></label>
+          <label class="full">About the job<textarea name="note" rows="3" maxlength="600"></textarea></label>
+          <button class="btn btn-line full" type="button" data-design id="slot">Add your 3D design</button>
+          <figure class="picked" id="picked" hidden>
+            <img id="picked-img" alt="Your kitchen design">
+            <figcaption><span id="picked-name"></span><button class="link" type="button" data-design>Change it</button></figcaption>
+          </figure>
+          <button class="btn full" type="submit">Send</button>
+          <p class="full fine">Sample site: nothing you type here is sent or saved.</p>
+        </form>
+        <div id="thanks" tabindex="-1" hidden>
+          <p class="big">Thanks, <span id="thanks-name"></span>. We’ll call you to set up a time to measure.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p><b>Hollis &amp; Pine</b> Fairview and nearby towns. Licensed and insured.</p>
+    <p><a href="tel:5550142290">(555) 014-2290</a><br><a href="mailto:hello@hollisandpine.example">hello@hollisandpine.example</a></p>
+    <p>Monday to Friday, 7 to 5<br>Saturday by appointment</p>
+  </footer>
+
+  <div class="dock">
+    <button class="btn btn-line" type="button" data-design>Design yours in 3D</button>
+    <a class="btn" href="#price">Get a price</a>
+  </div>
+  </div>
+
+  <aside class="kc" id="yours" aria-label="Kick &amp; Crown">
+    <img src="kick-and-crown.webp" width="300" height="357" alt="Kick &amp; Crown" loading="lazy">
+    <h2>This could be your website.</h2>
+    <p>Your name, your photos, your jobs. Homeowners design their kitchen on it, and you get the design with their phone number.</p>
+    <a class="btn btn-gold" href="mailto:support@kickandcrown.app?subject=I%20want%20a%20website%20like%20this">Get one like it</a>
+    <p class="fine">support@kickandcrown.app</p>
+    <p class="fine">Hollis &amp; Pine is made up.</p>
+  </aside>
+
+  <script src="store/nukitchen-embed.js?v=2"></script>
+  <script src="site.js"></script>
 </body>
 </html>
