@@ -34,6 +34,7 @@
     </div>
   </aside>
 
+  <div class="site">
   <header class="top">
     <div class="wrap">
       <a class="logo" href="#home">
@@ -42,41 +43,26 @@
       </a>
       <nav aria-label="Main">
         <a href="#work">What we do</a>
+        <a href="#design">Design yours</a>
         <a href="#how">How a job goes</a>
-        <a href="#price">Get a price</a>
       </nav>
       <a class="tel" href="tel:5550142290">(555) 014-2290</a>
-      <button class="btn" type="button" data-design>Design your kitchen</button>
+      <a class="btn" href="#price">Get a price</a>
     </div>
   </header>
 
   <main id="home">
     <div class="hero wrap">
-      <h1>You design it.<br>We build it.</h1>
-      <p>Lay out your new kitchen in 3D, right here. Send it to us and we’ll come measure, price it and build it.</p>
-      <div class="story">
-        <figure>
-          <button class="shot" type="button" data-design aria-label="Design your kitchen in 3D">
-            <img src="design.webp" width="1600" height="1200" alt="A 3D design of a white kitchen with a wood island" fetchpriority="high">
-            <span class="btn btn-light">Design yours in 3D</span>
-          </button>
-          <figcaption>Your design</figcaption>
-        </figure>
-        <figure>
-          <img src="store/photos/install.webp" width="1200" height="900" alt="Two men fitting cabinet boxes in a bare kitchen">
-          <figcaption>Our crew</figcaption>
-        </figure>
-        <figure>
-          <img src="store/photos/hero.webp" width="1600" height="1200" alt="The finished kitchen: white cabinets, a wood island and a marble counter">
-          <figcaption>Your kitchen</figcaption>
-        </figure>
-      </div>
+      <h1>We build kitchens.</h1>
+      <p>Kitchen remodeling in Fairview and the towns around it. The same crew from the first day to the last.</p>
+      <button class="btn" type="button" data-design>Design yours in 3D</button>
+      <img src="store/photos/install.webp" width="1200" height="900" alt="Two of our crew fitting cabinets in a bare kitchen" fetchpriority="high">
     </div>
 
     <section id="work" class="wrap">
       <h2>Kitchens, mostly.</h2>
       <ul class="work">
-        <li><img src="store/photos/g3.webp" width="1000" height="750" alt="" loading="lazy"><h3>Kitchen remodels</h3><p>Walls, wiring, floors and cabinets, down to the studs and back.</p></li>
+        <li><img src="store/photos/hero.webp" width="1600" height="1200" alt="" loading="lazy"><h3>Kitchen remodels</h3><p>Walls, wiring, floors and cabinets, down to the studs and back.</p></li>
         <li><img src="store/photos/line-lg.webp" width="900" height="675" alt="" loading="lazy"><h3>New cabinets</h3><p>Keep the layout. New boxes, doors and hardware.</p></li>
         <li><img src="store/photos/room-bath.webp" width="900" height="1050" alt="" loading="lazy"><h3>Bathrooms</h3><p>Vanities, tile, showers and plumbing.</p></li>
         <li><img src="store/photos/room-pantry.webp" width="900" height="1050" alt="" loading="lazy"><h3>Pantries</h3><p>Shelving built to fit the wall you have.</p></li>
@@ -84,13 +70,22 @@
       </ul>
     </section>
 
+    <section id="design">
+      <h2>See it before we build it.</h2>
+      <p>Lay out your new kitchen in 3D, right here. It’s free. When you like it, send it to us.</p>
+      <button class="shot" type="button" data-design aria-label="Design your kitchen in 3D">
+        <img src="design.webp" width="1600" height="1200" alt="A 3D design of a white kitchen with a wood island" loading="lazy">
+        <span class="btn btn-light">Design yours in 3D</span>
+      </button>
+    </section>
+
     <section id="how" class="wrap">
       <h2>How a job goes</h2>
       <ol class="steps">
-        <li><h3>You design it</h3><p>Draw the room, drop in cabinets, try colors. It’s free, and there’s no account to make.</p><button class="link" type="button" data-design>Open the designer</button></li>
-        <li><h3>We measure</h3><p>We come to the house, check every wall and go over your design with you.</p></li>
+        <li><h3>Tell us what you want</h3><p>Call, write, or send us your 3D design.</p></li>
+        <li><h3>We measure</h3><p>We come to the house, check every wall and talk it through with you.</p></li>
         <li><h3>One price, in writing</h3><p>Cabinets, counters, labor and cleanup on one page. That’s what you pay.</p></li>
-        <li><h3>We build it</h3><p>The same crew from start to finish, swept up every night. Our work is covered for five years.</p></li>
+        <li><h3>We build it</h3><p>We sweep up every night, and our work is covered for five years.</p></li>
       </ol>
     </section>
 
@@ -98,34 +93,36 @@
       <div class="ask">
         <h2>Get a price</h2>
         <form id="ask-form">
-          <button class="shot" type="button" data-design id="slot">
-            <img src="landing/tile-whole.webp" width="2200" height="1426" alt="" loading="lazy">
-            <span class="btn btn-light">Add your 3D design</span>
-          </button>
-          <figure class="picked" id="picked" hidden>
-            <img id="picked-img" alt="Your kitchen design">
-            <figcaption><span id="picked-name"></span><button class="link" type="button" data-design>Change it</button></figcaption>
-          </figure>
           <label>Name<input name="name" autocomplete="name" required maxlength="80"></label>
           <label>Phone<input name="phone" type="tel" autocomplete="tel" required maxlength="30"></label>
           <label>ZIP code<input name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="10"></label>
           <label class="full">About the job<textarea name="note" rows="3" maxlength="600"></textarea></label>
+          <button class="btn btn-line full" type="button" data-design id="slot">Add your 3D design</button>
+          <figure class="picked" id="picked" hidden>
+            <img id="picked-img" alt="Your kitchen design">
+            <figcaption><span id="picked-name"></span><button class="link" type="button" data-design>Change it</button></figcaption>
+          </figure>
           <button class="btn full" type="submit">Send</button>
           <p class="full fine">Sample site: nothing you type here is sent or saved.</p>
         </form>
         <div id="thanks" tabindex="-1" hidden>
           <p class="big">Thanks, <span id="thanks-name"></span>. We’ll call you to set up a time to measure.</p>
-          <a class="btn" href="#lead">See what the contractor gets</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="wrap foot">
-    <p><b>Hollis &amp; Pine</b> Kitchens, baths and pantries. Licensed and insured.</p>
+    <p><b>Hollis &amp; Pine</b> Fairview and nearby towns. Licensed and insured.</p>
     <p><a href="tel:5550142290">(555) 014-2290</a><br><a href="mailto:hello@hollisandpine.example">hello@hollisandpine.example</a></p>
     <p>Monday to Friday, 7 to 5<br>Saturday by appointment</p>
   </footer>
+
+  <div class="dock">
+    <button class="btn btn-line" type="button" data-design>Design yours in 3D</button>
+    <a class="btn" href="#price">Get a price</a>
+  </div>
+  </div>
 
   <aside class="kc" id="yours" aria-label="Kick &amp; Crown">
     <img src="kick-and-crown.webp" width="300" height="357" alt="Kick &amp; Crown" loading="lazy">
@@ -133,30 +130,8 @@
     <p>Your name, your photos, your jobs. Homeowners design their kitchen on it, and you get the design with their phone number.</p>
     <a class="btn btn-gold" href="mailto:support@kickandcrown.app?subject=I%20want%20a%20website%20like%20this">Get one like it</a>
     <p class="fine">support@kickandcrown.app</p>
-
-    <div class="lead" id="lead">
-      <h3>What lands in your inbox</h3>
-      <article>
-        <h4>New kitchen design from <span data-lead="name">Dana Reyes</span></h4>
-        <img data-lead="picture" src="design.webp" alt="The kitchen they designed" loading="lazy">
-        <dl>
-          <dt>Phone</dt><dd data-lead="phone">(555) 010-4471</dd>
-          <dt>ZIP code</dt><dd data-lead="zip">60614</dd>
-          <dt>About the job</dt><dd data-lead="note">The kitchen is from 1998. We want an island and more light.</dd>
-        </dl>
-        <div data-lead="list">
-          <h5>Cabinet list</h5>
-          <ul id="lead-items"></ul>
-        </div>
-      </article>
-    </div>
-    <p class="fine">Hollis &amp; Pine is made up, and so is Dana.</p>
+    <p class="fine">Hollis &amp; Pine is made up.</p>
   </aside>
-
-  <div class="dock">
-    <a class="btn btn-line" href="#price">Get a price</a>
-    <button class="btn" type="button" data-design>Design your kitchen</button>
-  </div>
 
   <script src="store/nukitchen-embed.js?v=2"></script>
   <script src="site.js"></script>

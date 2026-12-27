@@ -1,10 +1,11 @@
 # Cabworkdesign
 
-**2026-11-27: the site is behind a password.** Cabwork is now Kick & Crown, at [kickandcrown.app](https://kickandcrown.app). `index.html` is the gate (`gate.js`: the app's own gate password, kept as its SHA-256, and a one-day cookie); `store/` sends a visitor without the cookie back to it. A curtain against passers-by and crawlers, not real security.
+[cabworkdesign.com](https://cabworkdesign.com) shows a contractor the website [Kick & Crown](https://kickandcrown.app) could make for them. **Hollis & Pine Kitchen Remodeling** is made up; the navy strip on top and the navy block at the end are Kick & Crown talking to the contractor.
 
-[cabworkdesign.com](https://cabworkdesign.com) is the landing page for Cabwork, the 3D kitchen designer, pitched to contractors (since 2026-11-24): design the kitchen yourself, show the customer 3D pictures, send a cabinet list to any shop. Its main button opens the app at https://nukitchen-3d.vercel.app. **Hollis & Pine Cabinet Supply**, a made-up RTA cabinet shop, stays under `/store/` as the secondary "for cabinet shops" page: the live demo of the designer on a shop's own website, linked from the landing page's footer.
-
-- `index.html`, `landing/`: the landing page. Plain HTML and CSS, no JavaScript. The stills are the app's own Photo render of its built-in presets, except the check and plan tiles, which are 2x captures that keep the app's labels.
+- `index.html`, `site.css`, `site.js`: the contractor's site. The photos are the store's (`store/photos/`); `design.webp` is a picture out of the designer. Its form sends nothing.
+- It opens the designer with `edition: 'contractor'`: no prices, no cabinet list, and "Send my design" in place of "Add to cart". The live designer must know that edition first (NuKitchen, branch `claude/contractor-embed`).
+- `store/`: **Hollis & Pine Cabinet Supply**, the made-up cabinet shop. `gate.js` still sends a visitor without the old password's cookie from there to the front page. The version with the shop as the front page is saved: branch `store-front-page`, tag `cabinet-store-2026-12-26`.
+- `landing/`: pictures and the font from the November landing page.
 - `store/index.html`: the storefront (header, hero, four cabinet lines, the "Design Your Kitchen" section, a cart drawer).
 - `store/nukitchen-embed.js`: the file a retailer would paste. `NuKitchen.mount('#el', { retailer, appUrl, catalog, onAddToCart })` mounts the designer in an iframe and passes messages both ways with `postMessage`. The protocol is documented at the top of the file.
 
