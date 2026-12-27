@@ -149,7 +149,7 @@
       host.appendChild(launches[0]);
     }
 
-    var overlay = null, live = null, opener = null;
+    var overlay = null, live = null, opener = null, room = '';
     // Hide the designer, then hand the result to the page's own callback.
     function closeInto(callback) {
       return function (payload) { close(); if (typeof callback === 'function') callback(payload); };
@@ -161,7 +161,9 @@
     }
     function open(e) {
       opener = (e && e.currentTarget) || document.activeElement;
+      var asked = (opener.getAttribute('data-room') || '').toLowerCase();
       if (!overlay) {
+        room = asked || 'kitchen';   // where the designer starts when the button names no room
         // The bar says whose designer this is and how to get back to the store; a lone ✕
         // over a black band read as empty space (owner, 2026-10-27).
         var x = el('button', { type: 'button', class: 'nk-overlay-close', 'aria-label': 'Close the designer', title: 'Close (Esc)' },
@@ -176,10 +178,17 @@
         document.body.appendChild(overlay);
         live = mountLive(overlay, Object.assign({}, opts, {
           fill: true,
-          room: (opener.getAttribute('data-room') || '').toLowerCase(),
+          room: asked,
           onAddToCart: closeInto(opts.onAddToCart),
           onQuoteRequest: closeInto(opts.onQuoteRequest)
         }));
+      } else if (asked && asked !== room) {
+        // The other room's button: the designer starts again on that room, and backs up the design
+        // it had. replace(), so the browser's Back button does not step through the rooms.
+        room = asked;
+        var next = new URL(live.frame.src);
+        next.searchParams.set('room', room);
+        live.frame.contentWindow.location.replace(next.toString());
       }
       overlay.hidden = false;
       document.documentElement.classList.add('nk-open');
