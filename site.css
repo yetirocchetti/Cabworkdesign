@@ -6,7 +6,7 @@
   --ink: #17201c; --muted: #56615b; --line: #dfddd4; --paper: #f5f3ed;
   --pine: #1f4a3d; --deep: #10271f;
   --copper: #b34f28; --copper-dark: #973f1d; --copper-light: #e9a77f;
-  --navy: #14213d; --gold: #e3b04b;             /* Kick & Crown's own, for the frame only */
+  --navy: #14213d;                              /* Kick & Crown's own, for the frame only. Their logo is drawn for a light ground: on navy its outline shows */
   --radius: 4px;
 }
 * { box-sizing: border-box; }
@@ -34,18 +34,18 @@ h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -.
 .btn-ghost:hover { background: #fff; color: var(--ink); }
 .btn-line { background: #fff; color: var(--pine); box-shadow: inset 0 0 0 1.5px var(--pine); }
 .btn-line:hover { background: var(--pine); color: #fff; }
-.btn-gold { background: var(--gold); color: var(--navy); }
-.btn-gold:hover { background: #efc264; }
+.btn-navy { background: var(--navy); }
+.btn-navy:hover { background: #263a66; }
 .link { padding: 0; border: 0; background: none; color: var(--pine); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; cursor: pointer; }
 .fine { font-size: .9rem; color: var(--muted); }
 
 /* ── Kick & Crown's strip ── */
-.kc-bar { background: var(--navy); color: #fff; font-size: .95rem; line-height: 1.35; }
+.kc-bar { border-bottom: 1px solid var(--line); color: var(--navy); font-size: .95rem; line-height: 1.35; }
 .kc-bar .wrap { display: flex; align-items: center; gap: 12px; min-height: 44px; }
 .kc-bar img { width: 26px; height: auto; flex: none; }
-.kc-bar p { flex: 1; color: #d5dbe8; }
-.kc-bar b { margin-right: 4px; color: #fff; font-weight: 600; }
-.kc-bar a { flex: none; color: var(--gold); font-weight: 600; text-underline-offset: 4px; }
+.kc-bar p { flex: 1; color: #44506b; }
+.kc-bar b { margin-right: 4px; color: var(--navy); font-weight: 600; }
+.kc-bar a { flex: none; font-weight: 600; text-underline-offset: 4px; }
 
 /* ── Header ── stays on screen through the contractor's site and leaves with it: .site is its box */
 .top { position: sticky; top: 0; z-index: 20; background: #fff; box-shadow: 0 1px 0 var(--line); }
@@ -191,12 +191,12 @@ form .fine { text-align: center; }
 .foot a:hover { text-decoration: underline; }
 
 /* ── Kick & Crown's block ── */
-.kc { display: grid; justify-items: center; padding: 72px 24px 56px; background: var(--navy); color: #fff; text-align: center; }
+.kc { display: grid; justify-items: center; padding: 72px 24px 56px; color: var(--navy); text-align: center; }
 .kc > img { width: 132px; height: auto; }
 .kc > h2 { margin: 24px 0 12px; }
-.kc > p { max-width: 36em; color: #d5dbe8; font-size: 1.1rem; }
+.kc > p { max-width: 36em; color: #44506b; font-size: 1.1rem; }
 .kc .btn { margin-top: 26px; }
-.kc > .fine { margin-top: 12px; color: #aab4c8; font-size: .95rem; }
+.kc > .fine { margin-top: 12px; font-size: .95rem; }
 
 .dock { display: none; }
 
@@ -275,7 +275,7 @@ form .fine { text-align: center; }
   form { grid-template-columns: 1.4fr 1fr; }
   .who { grid-column: 1 / -1; }
   .foot .wrap { grid-template-columns: 1fr; gap: 20px; padding-block: 36px; }
-  .kc { padding-inline: 20px; }
+  .kc { padding-inline: 20px; border-top: 1px solid var(--line); }
   .dock { position: sticky; bottom: 0; z-index: 20; display: flex; gap: 10px; padding: 10px 20px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); }
   .dock .btn { flex: 1 1 auto; padding-inline: 14px; }
 }
