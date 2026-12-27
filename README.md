@@ -1,6 +1,6 @@
 # Cabworkdesign
 
-[cabworkdesign.com](https://cabworkdesign.com) shows a contractor the website [Kick & Crown](https://kickandcrown.app) could make for them. **Hollis & Pine**, kitchen and bath design and remodeling, is made up; the navy strip on top and the navy block at the end are Kick & Crown talking to the contractor.
+[cabworkdesign.com](https://cabworkdesign.com) shows a contractor the website [Kick & Crown](https://kickandcrown.app) could make for them. **Hollis & Pine**, kitchen and bath design and remodeling, is made up; the cream strip on top and the cream block at the end are Kick & Crown talking to the contractor.
 
 - `index.html`, `site.css`, `site.js`: the contractor's site. Kitchens and bathrooms get equal room on it. They design the jobs themselves; a homeowner may also start one in the 3D designer, as an extra. Its form sends nothing, and the reviews are marked as examples.
 - `photos/`: cut from the owner's cabinet photos. Three kinds are ours: `*-drawn` are pictures out of the designer, drawn to match the finished photo from the same spot (the two sliders); `step-measure`, `step-design` and `step-price` are Blender still lifes; `share.jpg` is what a shared link shows. The five steps follow one job, the kitchen at 12 Elm Street.
