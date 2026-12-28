@@ -24,7 +24,8 @@
  *                                                    //   ones you do not sell
  *       launcher: { image, label, title },           // optional: a picture + button in the page;
  *                                                    //   the designer opens full screen on click,
- *                                                    //   `title` (the store's name) heads its bar.
+ *                                                    //   `title` (the store's name) heads its bar, and
+ *                                                    //   the quote and drawings a shopper prints.
  *                                                    //   `name` follows it ("Kitchen designer").
  *                                                    //   `buttons` (a selector) instead of image and
  *                                                    //   label: the page's own buttons open it, and
@@ -47,8 +48,8 @@
  *   app  → host     'ready'         { appVersion }
  *   host → app      'init'          { retailer, catalog, parentOrigin, accepts: ['cart:add', 'quote:requested'] }
  *                                   accepts: the ones this page has a callback for
- *                                   + brand { name, logo (a data URL), color, barColor } when the page gave
- *                                   one; sent again when the logo loads after the designer
+ *                                   + brand { name, logo (a data URL), color, barColor }: what the page gave
+ *                                   of them; sent again when the logo loads after the designer
  *                                   + tailored: true when only the catalog's own cabinets are shown
  *   app  → host     'resize'        { height }                    (optional)
  *   app  → host     'design:saved'  { designId, name, shareUrl }
@@ -146,11 +147,11 @@
   }
 
   // { name, color, bar, logo (an <img> with a data URL, or null), ready }; ready: the logo is in, or never will be.
-  // A contractor's site has no look of its own yet.
+  // With no `brand` it is the store's name alone. A contractor's site has no look of its own yet.
   function storeLook(opts) {
-    var b = opts.brand;
-    if (!b || opts.edition) return null;
-    var look = { name: b.name || (opts.launcher && opts.launcher.title) || '', color: hex(b.color), logo: null };
+    var b = opts.brand || {}, name = b.name || (opts.launcher && opts.launcher.title) || '';
+    if (opts.edition || !(opts.brand || name)) return null;
+    var look = { name: name, color: hex(b.color), logo: null };
     look.bar = hex(b.barColor) || look.color;
     look.ready = (b.logo ? loadLogo(b.logo) : Promise.resolve(null)).then(function (img) {
       look.logo = img;
