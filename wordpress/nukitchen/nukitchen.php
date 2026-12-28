@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       NuKitchen 3D Designer
  * Description:       Puts the NuKitchen 3D kitchen designer on any page with [nukitchen]. Shoppers design with your cabinet lines and send the parts list to your cart.
- * Version:           0.1.0
+ * Version:           0.2.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            NuKitchen
@@ -21,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const NUKITCHEN_VERSION     = '0.1.0';
+const NUKITCHEN_VERSION     = '0.2.0';
 const NUKITCHEN_DEFAULT_APP = 'https://nukitchen-3d.vercel.app/embed.html';
 
 function nukitchen_settings() {
@@ -29,6 +29,10 @@ function nukitchen_settings() {
 	return array(
 		'app_url'  => ! empty( $s['app_url'] ) ? $s['app_url'] : NUKITCHEN_DEFAULT_APP,
 		'retailer' => ! empty( $s['retailer'] ) ? $s['retailer'] : sanitize_key( get_bloginfo( 'name' ) ),
+		'cabinets' => ( $s['cabinets'] ?? '' ) === 'own' ? 'own' : 'all',
+		'logo'     => $s['logo'] ?? '',
+		'color'    => $s['color'] ?? '',
+		'bar'      => $s['bar'] ?? '',
 		'display'  => ( $s['display'] ?? '' ) === 'inline' ? 'inline' : 'launcher',
 		'label'    => ! empty( $s['label'] ) ? $s['label'] : __( 'Design your kitchen in 3D', 'nukitchen' ),
 		'height'   => ! empty( $s['height'] ) ? (int) $s['height'] : 720,
@@ -55,6 +59,13 @@ add_shortcode( 'nukitchen', function () {
 			'label' => $s['label'],
 			'title' => get_bloginfo( 'name' ),
 		) : null,
+		'brand'    => $s['logo'] || $s['color'] || $s['bar'] ? array(
+			'name'     => get_bloginfo( 'name' ),
+			'logo'     => $s['logo'],
+			'color'    => $s['color'],
+			'barColor' => $s['bar'],
+		) : null,
+		'tailored' => 'own' === $s['cabinets'],
 		'catalog'  => apply_filters( 'nukitchen_catalog', null ),
 	) ) . ';', 'before' );
 	return '<div class="nukitchen-designer"></div>';
@@ -69,6 +80,10 @@ add_action( 'admin_init', function () {
 			return array(
 				'app_url'  => esc_url_raw( $in['app_url'] ?? '', array( 'https', 'http' ) ),
 				'retailer' => sanitize_key( $in['retailer'] ?? '' ),
+				'cabinets' => ( $in['cabinets'] ?? '' ) === 'own' ? 'own' : 'all',
+				'logo'     => esc_url_raw( $in['logo'] ?? '', array( 'https', 'http' ) ),
+				'color'    => sanitize_hex_color( $in['color'] ?? '' ) ?? '',
+				'bar'      => sanitize_hex_color( $in['bar'] ?? '' ) ?? '',
 				'display'  => ( $in['display'] ?? '' ) === 'inline' ? 'inline' : 'launcher',
 				'label'    => sanitize_text_field( $in['label'] ?? '' ),
 				'height'   => max( 480, min( 1400, (int) ( $in['height'] ?? 720 ) ) ),
@@ -78,6 +93,13 @@ add_action( 'admin_init', function () {
 	add_settings_section( 'nukitchen_main', '', '__return_null', 'nukitchen' );
 	$fields = array(
 		'retailer' => array( __( 'Store ID', 'nukitchen' ), 'text' ),
+		'cabinets' => array( __( 'Cabinets', 'nukitchen' ), array(
+			'all' => __( 'Every cabinet the designer has; the cart names the ones you do not sell', 'nukitchen' ),
+			'own' => __( 'Only the cabinets in your catalog', 'nukitchen' ),
+		) ),
+		'logo'     => array( __( 'Logo: its address (SVG, PNG, WebP or JPEG, up to 200 KB)', 'nukitchen' ), 'url' ),
+		'color'    => array( __( 'Color, like #14213d', 'nukitchen' ), 'text' ),
+		'bar'      => array( __( 'Color of the top bar, if it is another', 'nukitchen' ), 'text' ),
 		'display'  => array( __( 'On the page', 'nukitchen' ), array(
 			'launcher' => __( 'A picture and a button; the designer opens full screen', 'nukitchen' ),
 			'inline'   => __( 'The designer itself, in the page', 'nukitchen' ),

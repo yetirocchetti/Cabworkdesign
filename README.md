@@ -8,7 +8,7 @@
 - `store/`: **Hollis & Pine Cabinet Supply**, the made-up cabinet shop. `gate.js` still sends a visitor without the old password's cookie from there to the front page. The version with the shop as the front page is saved: branch `store-front-page`, tag `cabinet-store-2026-12-26`.
 - `landing/`: pictures and the font from the November landing page.
 - `store/index.html`: the storefront (header, hero, four cabinet lines, the "Design Your Kitchen" section, a cart drawer).
-- `store/nukitchen-embed.js`: the file a retailer would paste. `NuKitchen.mount('#el', { retailer, appUrl, catalog, onAddToCart })` mounts the designer in an iframe and passes messages both ways with `postMessage`. The protocol is documented at the top of the file.
+- `store/nukitchen-embed.js`: the file a retailer would paste. `NuKitchen.mount('#el', { retailer, appUrl, catalog, onAddToCart })` mounts the designer in an iframe and passes messages both ways with `postMessage`. The protocol and every option are documented at the top of the file. A shop's own look is `brand: { logo, color, barColor }`; `tailored: true` shows shoppers only the cabinets in the shop's catalog, by the line they pick (left out: every cabinet the designer has); `onQuoteRequest` adds a "Send my kitchen" button, or stands in for the cart where there is none.
 
 **Status:** live. `appUrl` is NuKitchen's production `embed.html`, in launcher mode: `store/kitchen.webp` with a "Design your kitchen in 3D" button, and the designer opens full screen on click. The designer only runs inside `https://cabworkdesign.com` (its allowlist), so the site must be served over HTTPS (Settings → Pages → Enforce HTTPS). Without an `appUrl`, `mount()` shows a labelled placeholder whose "Simulate" button sends a sample parts list through the same `cart:add` path.
 
@@ -33,7 +33,7 @@ http://127.0.0.1:9400. The blueprint turns on the theme and the plugin and point
 
 - `[nukitchen]` on any page mounts the designer there (`assets/nukitchen-embed.js`, the same host script as the static site, and `assets/nukitchen-wp.js`).
 - **On the page** (default): a picture of a kitchen with a "Design your kitchen in 3D" button. The designer loads only on the click and opens full screen over the page; × closes it and keeps the design, and Add to cart closes it and opens the store's cart. Or set it to show the designer itself in the page. The picture is `assets/kitchen.webp`, and the `nukitchen_launcher_image` filter swaps it.
-- **Settings → NuKitchen:** store ID, on the page, button text, designer address (default the production `embed.html`), height in the page.
+- **Settings → NuKitchen:** store ID, all of the designer's cabinets or only the shop's, logo, color, color of the top bar, on the page, button text, designer address (default the production `embed.html`), height in the page.
 - **Catalog:** the page sets `window.nukitchenCatalog`, or PHP returns it from the `nukitchen_catalog` filter.
 - **Cart:** "Add to cart" in the designer fires `nukitchen:cart-add` on `document`; the store's cart listens. A WooCommerce adapter is next.
 - The designer only runs inside a site on its allowlist (nukitchen-3d `src/embed/retailer.js` `EMBED_PARENTS` and `vercel.json`). Localhost is allowed in development.
