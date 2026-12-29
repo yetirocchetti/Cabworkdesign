@@ -18,6 +18,8 @@
         appUrl: s.appUrl,
         height: s.height,
         launcher: s.launcher,
+        brand: s.brand,
+        tailored: s.tailored,
         catalog: catalog,
         onAddToCart: function (order) {
           document.dispatchEvent(new CustomEvent('nukitchen:cart-add', { detail: order }));
